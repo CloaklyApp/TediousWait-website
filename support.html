@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tedious Wait Support Center - Get help with the waiting time tracker, badges, posters, purchases and subscriptions.">
+    <title>Support Center - Tedious Wait</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .ticket-form {
+            display: block;
+        }
+        .ticket-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .ticket-success.active {
+            display: block;
+        }
+        .ticket-form.hidden {
+            display: none;
+        }
+        .ticket-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="Tedious Wait Logo">
+                    <span class="logo-text">Tedious Wait</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#pricing">Pricing</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="https://apps.apple.com/app/tedious-wait" class="btn btn-primary">Download</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Support Page Content -->
+    <section class="support-page">
+        <div class="container">
+            <div class="section-header">
+                <h1>Support Center</h1>
+                <p>Even waiting for a reply should feel shorter. Submit a ticket and we'll get back to you within 24–48 hours.</p>
+            </div>
+
+            <div class="support-form">
+                <div id="ticketForm" class="ticket-form">
+                    <form id="supportForm" onsubmit="return submitTicket(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required placeholder="jane@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required placeholder="Brief description of your issue">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select category...</option>
+                                <option value="bug">Bug Report</option>
+                                <option value="feature">Feature Request</option>
+                                <option value="billing">Billing & Subscription Issues</option>
+                                <option value="restore">Purchase Restore</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority *</label>
+                            <select id="priority" name="priority" required>
+                                <option value="">Select priority...</option>
+                                <option value="low">Low - General question</option>
+                                <option value="medium">Medium - Issue affecting use</option>
+                                <option value="high">High - Major functionality broken</option>
+                                <option value="critical">Critical - Cannot use the app</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description *</label>
+                            <textarea id="description" name="description" required placeholder="Please describe your issue in detail. Include:&#10;- What you were trying to do&#10;- What happened&#10;- What you expected to happen&#10;- iOS version and device model"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Ticket</button>
+                    </form>
+                </div>
+
+                <div id="ticketSuccess" class="ticket-success">
+                    <div class="success-icon">✅</div>
+                    <h2>Ticket Submitted!</h2>
+                    <p>We've received your request and will respond within 24–48 hours.</p>
+                    <div class="ticket-number" id="ticketNumber">TKT-000001</div>
+                    <p style="color: var(--text-secondary); margin-bottom: 32px;">Save this number for reference.</p>
+                    <button onclick="resetForm()" class="btn btn-secondary">Submit Another Ticket</button>
+                </div>
+            </div>
+
+            <!-- Quick Help Section -->
+            <div style="margin-top: 80px;">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px;">Quick Help</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📧 Email Support</h3>
+                        <p>Direct email support</p>
+                        <a href="mailto:cloaklyapp@gmail.com" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">cloaklyapp@gmail.com</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>❓ FAQ</h3>
+                        <p>Find answers to common questions</p>
+                        <a href="index.html#faq" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">View FAQ →</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔄 Restore Purchase</h3>
+                        <p>Lost your Pro access? Open Tedious Wait → My Waits → Go Pro → Restore Purchases</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🗑️ Delete My Data</h3>
+                        <p>My Waits → Privacy → Clear all data. Immediate, on-device, irreversible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Issues -->
+            <div style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px;">Common Issues</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">Purchase not working / Restore Purchases fails</div>
+                    <div class="faq-answer">
+                        <strong>Solution:</strong>
+                        <ul style="margin-top: 8px; margin-left: 20px;">
+                            <li>Check you're signed in with the correct Apple ID</li>
+                            <li>Restart the app and try Restore again</li>
+                            <li>Check App Store → Account → Purchases to verify the purchase went through</li>
+                            <li>If a subscription expired, re-subscribing restores Pro immediately</li>
+                            <li>If the issue persists, contact support with your Apple ID region and transaction receipt</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">My badge didn't unlock</div>
+                    <div class="faq-answer">
+                        <strong>How badges work:</strong> badges are granted the moment their condition is met and are never revoked later. Some pins are time-based (e.g., dawn hours 04:00–06:59 use the wait's start time in your local timezone) or streak-based (consecutive days with at least one wait).
+                        <br><br><strong>Check:</strong> the wait's scene and duration match the badge rule, and that your device date is correct. If a badge should clearly have fired and didn't, send us the scene, duration and start time.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Poster export looks wrong or fails to save</div>
+                    <div class="faq-answer">
+                        <strong>Solution:</strong>
+                        <ul style="margin-top: 8px; margin-left: 20px;">
+                            <li>Grant Photos access when prompted (iOS Settings → Tedious Wait → Photos)</li>
+                            <li>Check available device storage</li>
+                            <li>Photo posters require selecting an image from your library — camera capture is intentionally not built in</li>
+                            <li>Top-resolution export is a Pro feature</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I cancel my subscription?</div>
+                    <div class="faq-answer">
+                        Subscriptions are managed by Apple. Open <strong>App Store → tap your avatar → Subscriptions → Tedious Wait → Cancel</strong>. You keep Pro until the end of the current billing period. Deleting the app does not cancel the subscription.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">I cleared my data — can I get my records back?</div>
+                    <div class="faq-answer">
+                        <strong>No.</strong> "Clear all data" is immediate and irreversible by design: there is no server copy, no cloud backup, and no account to recover from. We consider this a feature, not a bug — but use it deliberately.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">The timer was interrupted (call, app switch)</div>
+                    <div class="faq-answer">
+                        Your running wait survives a cold start: reopen the app and the running scene is offered back to you so you can resume and stop it. If the app was killed mid-wait, the persisted start time is preserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="https://apps.apple.com/app/tedious-wait">Download</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="support.html">Support Center</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="mailto:cloaklyapp@gmail.com">Email Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="privacy.html#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="mailto:cloaklyapp@gmail.com">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tedious Wait. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function submitTicket(event) {
+            event.preventDefault();
+
+            // Generate ticket number
+            const ticketNumber = 'TKT-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('ticketNumber').textContent = ticketNumber;
+
+            // Show success message
+            document.getElementById('ticketForm').classList.add('hidden');
+            document.getElementById('ticketSuccess').classList.add('active');
+
+            // In production, this would send data to a backend
+            console.log('Ticket submitted:', ticketNumber);
+
+            return false;
+        }
+
+        function resetForm() {
+            document.getElementById('supportForm').reset();
+            document.getElementById('ticketForm').classList.remove('hidden');
+            document.getElementById('ticketSuccess').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

@@ -211,8 +211,16 @@ nav {
 }
 
 .feature-icon {
-  font-size: 48px;
+  width: 48px;
+  height: 48px;
   margin-bottom: 20px;
+  color: var(--primary-color);
+}
+
+.feature-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .feature-card h3 {
@@ -252,11 +260,46 @@ nav {
   transition: all 0.2s;
 }
 
+.scene-chip::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--primary-color);
+  margin-right: 10px;
+  opacity: 0.7;
+}
+
+.scene-chip:hover::before {
+  background: white;
+}
+
 .scene-chip:hover {
   background: var(--primary-color);
   border-color: var(--primary-color);
   color: white;
   transform: translateY(-2px);
+}
+
+/* Privacy summary checklist (typographic tick, no emoji) */
+.check-list {
+  list-style: none;
+  padding-left: 4px;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.check-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: var(--primary-color);
+  font-weight: 700;
 }
 
 /* Pricing Section */

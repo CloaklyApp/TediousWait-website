@@ -28,8 +28,15 @@
             margin: 20px 0;
         }
         .success-icon {
-            font-size: 64px;
-            margin-bottom: 20px;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            color: var(--primary-color);
+        }
+        .success-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
     </style>
 </head>
@@ -113,7 +120,7 @@
                 </div>
 
                 <div id="ticketSuccess" class="ticket-success">
-                    <div class="success-icon">✅</div>
+                    <div class="success-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M16 24l6 6 11-12"/></svg></div>
                     <h2>Ticket Submitted!</h2>
                     <p>We've received your request and will respond within 24–48 hours.</p>
                     <div class="ticket-number" id="ticketNumber">TKT-000001</div>
@@ -127,21 +134,21 @@
                 <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px;">Quick Help</h2>
                 <div class="feature-grid">
                     <div class="feature-card">
-                        <h3>📧 Email Support</h3>
+                        <h3> Email Support</h3>
                         <p>Direct email support</p>
                         <a href="mailto:cloaklyapp@gmail.com" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">cloaklyapp@gmail.com</a>
                     </div>
                     <div class="feature-card">
-                        <h3>❓ FAQ</h3>
+                        <h3> FAQ</h3>
                         <p>Find answers to common questions</p>
                         <a href="index.html#faq" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">View FAQ →</a>
                     </div>
                     <div class="feature-card">
-                        <h3>🔄 Restore Purchase</h3>
+                        <h3> Restore Purchase</h3>
                         <p>Lost your Pro access? Open Tedious Wait → My Waits → Go Pro → Restore Purchases</p>
                     </div>
                     <div class="feature-card">
-                        <h3>🗑️ Delete My Data</h3>
+                        <h3> Delete My Data</h3>
                         <p>My Waits → Privacy → Clear all data. Immediate, on-device, irreversible.</p>
                     </div>
                 </div>
